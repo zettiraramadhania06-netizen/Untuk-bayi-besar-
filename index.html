@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dari Bayi Pendek untuk Kamu</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- React + ReactDOM + Babel (for JSX in-browser) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useEffect, useRef } = React;
+
+    function App() {
+      const audioRef = useRef(null);
+
+      useEffect(() => {
+        const audio = audioRef.current;
+        if (!audio) return;
+        // Enable play on first user interaction to avoid autoplay blocks
+        const enable = () => {
+          audio.play().catch(()=>{});
+          document.removeEventListener('click', enable);
+        };
+        document.addEventListener('click', enable, { once: true });
+      }, []);
+
+      const reasons = [
+        "Kamu selalu sabar meski aku nyebelin 💚",
+        "Cara kamu nenangin aku itu nggak tergantikan 💙",
+        "Kamu bikin aku ngerasa aman setiap kali aku takut 🩵",
+        "Bersama kamu, dunia rasanya lebih lembut 🌿",
+        "Aku cinta kamu bukan karena siapa kamu, tapi karena siapa aku saat bersamamu 💫"
+      ];
+
+      return (
+        <div className="page">
+          <audio ref={audioRef} loop id="bg-audio">
+            <!--
+              IMPORTANT:
+              Untuk menjaga hak cipta dan agar aman dipublikasikan, file musik **tidak disertakan**.
+              Silakan ambil instrumental royalty-free (contoh: Mixkit, Pixabay, atau FreePD) dan
+              taruh di folder "assets" dengan nama "music.mp3". Contoh path: /assets/music.mp3
+            -->
+            <source src="assets/music.mp3" type="audio/mpeg" />
+            Browser Anda tidak mendukung audio.
+          </audio>
+
+          <div className="card">
+            <h1>Untuk Bayi Besar Aku 💌</h1>
+            <p className="subtitle">dari bayi pendek kamu 💕</p>
+
+            <div className="reasons">
+              {reasons.map((r, i) => (
+                <div key={i} className="reason">{r}</div>
+              ))}
+            </div>
+
+            <details className="secret">
+              <summary>💌 Klik untuk buka pesan rahasia</summary>
+              <p>
+                Hei kamu, bayi besar aku…<br/>
+                Makasih ya udah tetap di sini, bahkan saat aku susah dipahami.<br/>
+                Aku sayang banget sama kamu — bukan cuma hari ini, tapi setiap hari.<br/>
+                Kamu itu rumahku, tempat paling tenang di dunia ini. 🩵🌿
+              </p>
+            </details>
+          </div>
+
+          <footer className="footer">dibuat dengan penuh cinta 💚 oleh bayi pendek kamu</footer>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
